@@ -150,8 +150,9 @@
   function setAutorotate(enabled) {
     autorotating = enabled;
     autoButton.setAttribute('aria-pressed', String(enabled));
-    autoButton.textContent = enabled ? 'Drehung pausieren' : 'Drehung starten';
-    autoButton.setAttribute('aria-label', autoButton.textContent);
+    var autoLabel = enabled ? 'Drehung pausieren' : 'Drehung starten';
+    autoButton.querySelector('.btn-label').textContent = autoLabel;
+    autoButton.setAttribute('aria-label', autoLabel);
     if (enabled) {
       viewer.startMovement(autorotate);
       viewer.setIdleMovement(2500, autorotate);
@@ -221,8 +222,9 @@
     autoButton.addEventListener('click', function () { hideHint(); setAutorotate(!autorotating); });
     fullscreenButton.addEventListener('click', function () { hideHint(); toggleFullscreen(); });
     document.addEventListener('fullscreenchange', function () {
-      fullscreenButton.textContent = document.fullscreenElement ? 'Vollbild beenden' : 'Vollbild';
-      fullscreenButton.setAttribute('aria-label', fullscreenButton.textContent);
+      var fullLabel = document.fullscreenElement ? 'Vollbild beenden' : 'Vollbild';
+      fullscreenButton.querySelector('.btn-label').textContent = fullLabel;
+      fullscreenButton.setAttribute('aria-label', fullLabel);
     });
 
     ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (type) {
