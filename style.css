@@ -143,37 +143,79 @@ button:focus-visible, select:focus-visible { outline: 2px solid #ffd166; outline
 /* Scene link hotspots (created in app.js). */
 .hotspot {
   position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.25rem 0.6rem 0.25rem 0.3rem;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 999px;
-  background: rgba(18, 24, 28, 0.82);
-  color: #fff;
-  font-size: 0.8rem;
-  white-space: nowrap;
-  transform: translate(-50%, -50%);
-  cursor: pointer;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-  touch-action: none;
-}
-
-.hotspot::before {
-  content: "➜";
   display: grid;
   place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.92);
   border-radius: 50%;
-  background: #ffd166;
-  color: #231a00;
-  font-size: 1rem;
-  font-weight: 700;
+  background: rgba(20, 26, 30, 0.38);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  touch-action: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.hotspot:hover, .hotspot:focus-visible { background: rgba(255, 209, 102, 0.95); color: #231a00; }
-.hotspot:hover::before, .hotspot:focus-visible::before { background: #fff; }
+.hotspot-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.hotspot-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  animation: hotspot-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes hotspot-pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  70%, 100% { transform: scale(1.6); opacity: 0; }
+}
+
+.hotspot:hover, .hotspot:focus-visible {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1d2a30;
+  transform: translate(-50%, -50%) scale(1.08);
+  outline: none;
+}
+
+.hotspot-preview {
+  position: absolute;
+  bottom: calc(100% + 0.6rem);
+  left: 50%;
+  width: 6.5rem;
+  height: 6.5rem;
+  border: 3px solid #fff;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: #222;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translate(-50%, 0.4rem);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.hotspot-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.hotspot:hover .hotspot-preview, .hotspot:focus-visible .hotspot-preview {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot-ring { animation: none; opacity: 0.5; }
+  .hotspot, .hotspot-preview { transition: none; }
+}
 
 @media (max-width: 700px) {
   #brand span { display: none; }
@@ -192,8 +234,8 @@ button:focus-visible, select:focus-visible { outline: 2px solid #ffd166; outline
   .btn-icon { font-size: 1.2rem; }
   #zoomControls { right: 0.5rem; }
   #hint { bottom: 0.6rem; font-size: 0.72rem; }
-  .hotspot { font-size: 0.75rem; }
-  .hotspot .hotspot-label { display: none; }
+  .hotspot { width: 2.75rem; height: 2.75rem; }
+  .hotspot-preview { display: none; }
 }
 
 @media (max-width: 420px) {

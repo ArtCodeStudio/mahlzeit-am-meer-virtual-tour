@@ -62,10 +62,25 @@
     var labelText = sceneLabel(targetIndex);
     element.setAttribute('aria-label', 'Zu ' + labelText + ' wechseln');
 
-    var label = document.createElement('span');
-    label.className = 'hotspot-label';
-    label.textContent = labelText;
-    element.appendChild(label);
+    element.title = labelText;
+    element.innerHTML =
+      '<span class="hotspot-ring" aria-hidden="true"></span>' +
+      '<svg class="hotspot-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" ' +
+      'stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    var thumb = items[targetIndex].data.thumb;
+    if (thumb) {
+      var preview = document.createElement('span');
+      preview.className = 'hotspot-preview';
+      preview.setAttribute('aria-hidden', 'true');
+      var img = document.createElement('img');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.src = thumb;
+      preview.appendChild(img);
+      element.appendChild(preview);
+    }
 
     element.addEventListener('click', function () {
       var target = items[targetIndex];
