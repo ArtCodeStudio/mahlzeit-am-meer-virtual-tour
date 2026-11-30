@@ -85,6 +85,9 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--gold); out
 
 #topbar > * { pointer-events: auto; }
 
+.is-embedded #brand { display: none; }
+.is-embedded #topbar { background: none; justify-content: flex-end; }
+
 #brand {
   font-weight: 650;
   letter-spacing: 0.01em;

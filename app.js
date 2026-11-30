@@ -6,6 +6,9 @@
   var DEG = Math.PI / 180;
   var data = window.tourData;
   var params = new URLSearchParams(window.location.search);
+
+  // inside a website iframe the host page already names the place
+  if (window.self !== window.top) document.documentElement.classList.add('is-embedded');
   var viewer, autorotate, items, byId, current, autorotating;
 
   var pano = document.getElementById('pano');
