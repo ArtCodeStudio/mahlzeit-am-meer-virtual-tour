@@ -77,35 +77,20 @@ const scenes = sceneFragments.map((scene) => {
     ? imageFromXml(readFileSync(imageXmlFile, 'utf8').replace(/^\uFEFF/, ''))
     : imageFromXml(`<scene><image>${scene.body.match(/<image\b[^>]*>([\s\S]*?)<\/image>/)?.[1] || ''}</image></scene>`);
 
-  // Use stitched full-face images for l2/l3: krpano edge tiles are partial
-  // (956/1910 px), which Marzipano's CubeGeometry cannot represent.
+  // krpano's 956/1910 px levels end in partial tiles, which Marzipano's
+  // CubeGeometry cannot represent; tools/build-tiles.py re-tiles each face
+  // into a 512/1024/2048 px pyramid under panos/<scene>.mz/.
   const sceneName = id.replace(/^scene_/, '');
-  const levels = levelData
-    .filter((level) => level.url && !/mobile_/.test(level.url))
-    .map((level) => {
-      const tileSize = number(level.tilesize, 512);
-      const width = number(level.tiledimagewidth);
-      if (!width) throw new Error(`Missing tiledimagewidth for ${id}`);
-      const krpanoLevel = level.url.match(/\/l(\d+)\//)?.[1];
-      if (!krpanoLevel) throw new Error(`Missing level number for ${id}: ${level.url}`);
-      const exactSize = Math.round(width);
-      if (krpanoLevel === '1') {
-        return { size: exactSize, tileSize, krpanoLevel, face: false };
-      }
-      return { size: exactSize, tileSize: exactSize, krpanoLevel, face: true };
-    })
-    .sort((a, b) => a.size - b.size);
-  if (!levels.length) throw new Error(`No tiled cube levels for ${id}`);
-
-  const tileTemplates = {};
-  for (const level of levelData) {
-    if (level.url && !/mobile_/.test(level.url)) {
-      const krpanoLevel = level.url.match(/\/l(\d+)\//)[1];
-      tileTemplates[krpanoLevel] = krpanoLevel === '1'
-        ? tileTemplate(level.url)
-        : `panos/${sceneName}.faces/l${krpanoLevel}_{face}.jpg`;
-    }
+  if (!levelData.some((level) => /\/l3\//.test(level.url || ''))) {
+    throw new Error(`No 1910 px level (l3) for ${id}`);
   }
+  const levels = [
+    { size: 512, tileSize: 512, krpanoLevel: '1' },
+    { size: 1024, tileSize: 512, krpanoLevel: '2' },
+    { size: 2048, tileSize: 512, krpanoLevel: '3' },
+  ];
+  const template = `panos/${sceneName}.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg`;
+  const tileTemplates = { 1: template, 2: template, 3: template };
 
   const viewTag = scene.body.match(/<view\b([^>]*)\/>/)?.[1] || '';
   const view = attrs(viewTag);

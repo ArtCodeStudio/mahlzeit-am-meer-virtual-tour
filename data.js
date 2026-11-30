@@ -15,26 +15,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am0226.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am0226.faces/l2_{face}.jpg",
-        "3": "panos/am0226.faces/l3_{face}.jpg"
+        "1": "panos/am0226.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am0226.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am0226.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -62,26 +59,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am0274.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am0274.faces/l2_{face}.jpg",
-        "3": "panos/am0274.faces/l3_{face}.jpg"
+        "1": "panos/am0274.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am0274.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am0274.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -109,26 +103,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am0533.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am0533.faces/l2_{face}.jpg",
-        "3": "panos/am0533.faces/l3_{face}.jpg"
+        "1": "panos/am0533.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am0533.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am0533.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -177,26 +168,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am0541.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am0541.faces/l2_{face}.jpg",
-        "3": "panos/am0541.faces/l3_{face}.jpg"
+        "1": "panos/am0541.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am0541.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am0541.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -231,26 +219,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am0550.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am0550.faces/l2_{face}.jpg",
-        "3": "panos/am0550.faces/l3_{face}.jpg"
+        "1": "panos/am0550.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am0550.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am0550.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -292,26 +277,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am1986.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am1986.faces/l2_{face}.jpg",
-        "3": "panos/am1986.faces/l3_{face}.jpg"
+        "1": "panos/am1986.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am1986.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am1986.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -346,26 +328,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am1994.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am1994.faces/l2_{face}.jpg",
-        "3": "panos/am1994.faces/l3_{face}.jpg"
+        "1": "panos/am1994.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am1994.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am1994.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -407,26 +386,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am2043.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am2043.faces/l2_{face}.jpg",
-        "3": "panos/am2043.faces/l3_{face}.jpg"
+        "1": "panos/am2043.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am2043.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am2043.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -482,26 +458,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am2051.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am2051.faces/l2_{face}.jpg",
-        "3": "panos/am2051.faces/l3_{face}.jpg"
+        "1": "panos/am2051.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am2051.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am2051.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -543,26 +516,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am2060.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am2060.faces/l2_{face}.jpg",
-        "3": "panos/am2060.faces/l3_{face}.jpg"
+        "1": "panos/am2060.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am2060.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am2060.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -618,26 +588,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am2070.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am2070.faces/l2_{face}.jpg",
-        "3": "panos/am2070.faces/l3_{face}.jpg"
+        "1": "panos/am2070.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am2070.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am2070.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -679,26 +646,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am2080.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am2080.faces/l2_{face}.jpg",
-        "3": "panos/am2080.faces/l3_{face}.jpg"
+        "1": "panos/am2080.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am2080.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am2080.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -733,26 +697,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am2134.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am2134.faces/l2_{face}.jpg",
-        "3": "panos/am2134.faces/l3_{face}.jpg"
+        "1": "panos/am2134.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am2134.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am2134.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -780,26 +741,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am2143.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am2143.faces/l2_{face}.jpg",
-        "3": "panos/am2143.faces/l3_{face}.jpg"
+        "1": "panos/am2143.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am2143.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am2143.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 220,
@@ -841,26 +799,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am2155.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am2155.faces/l2_{face}.jpg",
-        "3": "panos/am2155.faces/l3_{face}.jpg"
+        "1": "panos/am2155.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am2155.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am2155.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -902,26 +857,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am2368.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am2368.faces/l2_{face}.jpg",
-        "3": "panos/am2368.faces/l3_{face}.jpg"
+        "1": "panos/am2368.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am2368.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am2368.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -963,26 +915,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am2376.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am2376.faces/l2_{face}.jpg",
-        "3": "panos/am2376.faces/l3_{face}.jpg"
+        "1": "panos/am2376.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am2376.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am2376.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
@@ -1010,26 +959,23 @@ window.tourData = {
         {
           "size": 512,
           "tileSize": 512,
-          "krpanoLevel": "1",
-          "face": false
+          "krpanoLevel": "1"
         },
         {
-          "size": 956,
-          "tileSize": 956,
-          "krpanoLevel": "2",
-          "face": true
+          "size": 1024,
+          "tileSize": 512,
+          "krpanoLevel": "2"
         },
         {
-          "size": 1910,
-          "tileSize": 1910,
-          "krpanoLevel": "3",
-          "face": true
+          "size": 2048,
+          "tileSize": 512,
+          "krpanoLevel": "3"
         }
       ],
       "tileTemplates": {
-        "1": "panos/am2385.tiles/{face}/l{level}/{row}/l{level}_{face}_{row}_{col}.jpg",
-        "2": "panos/am2385.faces/l2_{face}.jpg",
-        "3": "panos/am2385.faces/l3_{face}.jpg"
+        "1": "panos/am2385.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "2": "panos/am2385.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg",
+        "3": "panos/am2385.mz/l{level}/{face}/{row}/l{level}_{face}_{row}_{col}.jpg"
       },
       "initialView": {
         "yaw": 0,
