@@ -77,6 +77,9 @@ const scenes = sceneFragments.map((scene) => {
     ? imageFromXml(readFileSync(imageXmlFile, 'utf8').replace(/^\uFEFF/, ''))
     : imageFromXml(`<scene><image>${scene.body.match(/<image\b[^>]*>([\s\S]*?)<\/image>/)?.[1] || ''}</image></scene>`);
 
+  // Use stitched full-face images for l2/l3: krpano edge tiles are partial
+  // (956/1910 px), which Marzipano's CubeGeometry cannot represent.
+  const sceneName = id.replace(/^scene_/, '');
   const levels = levelData
     .filter((level) => level.url && !/mobile_/.test(level.url))
     .map((level) => {
@@ -85,8 +88,11 @@ const scenes = sceneFragments.map((scene) => {
       if (!width) throw new Error(`Missing tiledimagewidth for ${id}`);
       const krpanoLevel = level.url.match(/\/l(\d+)\//)?.[1];
       if (!krpanoLevel) throw new Error(`Missing level number for ${id}: ${level.url}`);
-      // krpano stores the useful pixel width (956/1910); the tile grid is 2x2/4x4.
-      return { size: Math.ceil(width / tileSize) * tileSize, tileSize, krpanoLevel };
+      const exactSize = Math.round(width);
+      if (krpanoLevel === '1') {
+        return { size: exactSize, tileSize, krpanoLevel, face: false };
+      }
+      return { size: exactSize, tileSize: exactSize, krpanoLevel, face: true };
     })
     .sort((a, b) => a.size - b.size);
   if (!levels.length) throw new Error(`No tiled cube levels for ${id}`);
@@ -94,7 +100,10 @@ const scenes = sceneFragments.map((scene) => {
   const tileTemplates = {};
   for (const level of levelData) {
     if (level.url && !/mobile_/.test(level.url)) {
-      tileTemplates[level.url.match(/\/l(\d+)\//)[1]] = tileTemplate(level.url);
+      const krpanoLevel = level.url.match(/\/l(\d+)\//)[1];
+      tileTemplates[krpanoLevel] = krpanoLevel === '1'
+        ? tileTemplate(level.url)
+        : `panos/${sceneName}.faces/l${krpanoLevel}_{face}.jpg`;
     }
   }
 
