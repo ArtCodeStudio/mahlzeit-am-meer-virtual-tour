@@ -11,9 +11,9 @@
   var pano = document.getElementById('pano');
   var loading = document.getElementById('loading');
   var sceneSelect = document.getElementById('sceneSelect');
-  var sceneTitle = document.getElementById('sceneTitle');
   var autoButton = document.getElementById('autorotate');
   var fullscreenButton = document.getElementById('fullscreen');
+  var hint = document.getElementById('hint');
 
   function number(value, fallback) {
     var parsed = Number.parseFloat(value);
@@ -47,22 +47,32 @@
       .replaceAll('{col}', String(tile.x + 1));
   }
 
-  function makeHotspot(link, target) {
+  function sceneLabel(index) {
+    return 'Ansicht ' + (index + 1);
+  }
+
+  function hideHint() {
+    if (hint) hint.classList.add('hidden');
+  }
+
+  function makeHotspot(link, targetIndex) {
     var element = document.createElement('button');
     element.type = 'button';
     element.className = 'hotspot';
-    element.setAttribute('aria-label', 'Zum Raum ' + target.name + ' wechseln');
+    var labelText = sceneLabel(targetIndex);
+    element.setAttribute('aria-label', 'Zu ' + labelText + ' wechseln');
 
     var label = document.createElement('span');
     label.className = 'hotspot-label';
-    label.textContent = target.name;
+    label.textContent = labelText;
     element.appendChild(label);
 
     element.addEventListener('click', function () {
-      switchScene(link.target, {
-        yaw: link.targetYaw != null ? link.targetYaw : target.initialView.yaw,
-        pitch: link.targetPitch != null ? link.targetPitch : target.initialView.pitch,
-        hfov: target.initialView.hfov,
+      var target = items[targetIndex];
+      switchScene(target.data.id, {
+        yaw: link.targetYaw != null ? link.targetYaw : target.data.initialView.yaw,
+        pitch: link.targetPitch != null ? link.targetPitch : target.data.initialView.pitch,
+        hfov: target.data.initialView.hfov,
       });
     });
 
@@ -114,7 +124,6 @@
       loading.classList.add('hidden');
     });
     current = item;
-    sceneTitle.textContent = 'Raum ' + item.data.name;
     sceneSelect.value = item.data.id;
   }
 
@@ -127,6 +136,7 @@
     autorotating = enabled;
     autoButton.setAttribute('aria-pressed', String(enabled));
     autoButton.textContent = enabled ? 'Drehung pausieren' : 'Drehung starten';
+    autoButton.setAttribute('aria-label', autoButton.textContent);
     if (enabled) {
       viewer.startMovement(autorotate);
       viewer.setIdleMovement(2500, autorotate);
@@ -164,36 +174,45 @@
     items = buildScenes();
     byId = new Map(items.map(function (item) { return [item.data.id, item]; }));
 
-    items.forEach(function (item) {
+    items.forEach(function (item, index) {
       var option = document.createElement('option');
       option.value = item.data.id;
-      option.textContent = item.data.name;
+      option.textContent = sceneLabel(index);
       sceneSelect.appendChild(option);
+    });
+    items.forEach(function (item) {
       item.data.linkHotspots.forEach(function (link) {
         var target = byId.get(link.target);
         if (!target) return;
+        var targetIndex = items.indexOf(target);
         item.scene.hotspotContainer().createHotspot(
-          makeHotspot(link, target),
+          makeHotspot(link, targetIndex),
           { yaw: link.yaw * DEG, pitch: link.pitch * DEG }
         );
       });
     });
 
-    sceneSelect.addEventListener('change', function () { switchScene(sceneSelect.value); });
-    document.getElementById('prevScene').addEventListener('click', function () { stepScene(-1); });
-    document.getElementById('nextScene').addEventListener('click', function () { stepScene(1); });
+    sceneSelect.addEventListener('change', function () { hideHint(); switchScene(sceneSelect.value); });
+    document.getElementById('prevScene').addEventListener('click', function () { hideHint(); stepScene(-1); });
+    document.getElementById('nextScene').addEventListener('click', function () { hideHint(); stepScene(1); });
     document.getElementById('zoomIn').addEventListener('click', function () {
+      hideHint();
       current.view.setFov(current.view.fov() * 0.75);
     });
     document.getElementById('zoomOut').addEventListener('click', function () {
+      hideHint();
       current.view.setFov(current.view.fov() / 0.75);
     });
-    autoButton.addEventListener('click', function () { setAutorotate(!autorotating); });
-    fullscreenButton.addEventListener('click', toggleFullscreen);
+    autoButton.addEventListener('click', function () { hideHint(); setAutorotate(!autorotating); });
+    fullscreenButton.addEventListener('click', function () { hideHint(); toggleFullscreen(); });
     document.addEventListener('fullscreenchange', function () {
       fullscreenButton.textContent = document.fullscreenElement ? 'Vollbild beenden' : 'Vollbild';
+      fullscreenButton.setAttribute('aria-label', fullscreenButton.textContent);
     });
 
+    ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (type) {
+      window.addEventListener(type, hideHint, { once: true, passive: true });
+    });
     window.addEventListener('resize', function () { viewer.updateSize(); });
 
     var initial = requestedScene();

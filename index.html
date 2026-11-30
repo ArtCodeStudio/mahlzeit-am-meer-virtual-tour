@@ -18,11 +18,9 @@
     <select id="sceneSelect" aria-label="Raum auswählen"></select>
   </header>
 
-  <div id="sceneTitle" aria-live="polite"></div>
-
-  <nav id="sceneNav" aria-label="Raumnavigation">
-    <button type="button" id="prevScene" title="Vorheriger Raum">← Vorheriger</button>
-    <button type="button" id="nextScene" title="Nächster Raum">Nächster →</button>
+  <nav id="sceneNav" aria-label="Ansichtsnavigation">
+    <button type="button" id="prevScene" aria-label="Vorherige Ansicht" title="Vorherige Ansicht"><span class="btn-icon">←</span><span class="btn-label"> Vorherige</span></button>
+    <button type="button" id="nextScene" aria-label="Nächste Ansicht" title="Nächste Ansicht"><span class="btn-label">Nächste </span><span class="btn-icon">→</span></button>
   </nav>
 
   <div id="zoomControls" aria-label="Zoom">
@@ -31,8 +29,8 @@
   </div>
 
   <div id="bottomControls">
-    <button type="button" id="autorotate" aria-pressed="false">Drehung starten</button>
-    <button type="button" id="fullscreen">Vollbild</button>
+    <button type="button" id="autorotate" aria-pressed="false" aria-label="Drehung starten">Drehung starten</button>
+    <button type="button" id="fullscreen" aria-label="Vollbild">Vollbild</button>
   </div>
 
   <p id="hint">Ziehen zum Umsehen · Scrollen oder Pinch zum Zoomen</p>

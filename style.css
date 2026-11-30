@@ -85,18 +85,6 @@ button:focus-visible, select:focus-visible { outline: 2px solid #ffd166; outline
 
 #sceneSelect { max-width: 45vw; }
 
-#sceneTitle {
-  position: absolute;
-  top: 4.25rem;
-  left: 1rem;
-  font-size: 0.9rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: var(--panel);
-  z-index: 10;
-  pointer-events: none;
-}
-
 #sceneNav, #bottomControls {
   position: absolute;
   bottom: 1rem;
@@ -106,7 +94,7 @@ button:focus-visible, select:focus-visible { outline: 2px solid #ffd166; outline
 }
 
 #sceneNav { left: 1rem; }
-#bottomControls { left: 50%; transform: translateX(-50%); }
+#bottomControls { right: 1rem; }
 
 #zoomControls {
   position: absolute;
@@ -135,17 +123,22 @@ button:focus-visible, select:focus-visible { outline: 2px solid #ffd166; outline
 
 #hint {
   position: absolute;
-  right: 1rem;
-  bottom: 1rem;
+  left: 50%;
+  bottom: 4.5rem;
+  transform: translateX(-50%);
   margin: 0;
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
   background: var(--panel);
   font-size: 0.75rem;
-  opacity: 0.75;
+  opacity: 0.85;
   z-index: 10;
   pointer-events: none;
+  max-width: calc(100vw - 2rem);
+  text-align: center;
 }
+
+#hint.hidden { display: none; }
 
 /* Scene link hotspots (created in app.js). */
 .hotspot {
@@ -183,15 +176,34 @@ button:focus-visible, select:focus-visible { outline: 2px solid #ffd166; outline
 .hotspot:hover::before, .hotspot:focus-visible::before { background: #fff; }
 
 @media (max-width: 700px) {
-  #brand span, #hint { display: none; }
-  #topbar { padding: 0.5rem; }
-  #sceneSelect { max-width: 42vw; font-size: 0.85rem; }
-  #sceneTitle { top: 3.6rem; left: 0.5rem; font-size: 0.8rem; }
-  #sceneNav { left: 0.5rem; bottom: 0.6rem; }
-  #sceneNav button { padding: 0.45em 0.7em; font-size: 0.8rem; }
-  #bottomControls { bottom: 0.6rem; gap: 0.3rem; }
-  #bottomControls button { padding: 0.45em 0.7em; font-size: 0.8rem; }
+  #brand span { display: none; }
+  #topbar { padding: 0.5rem; gap: 0.5rem; }
+  #sceneSelect { max-width: 52vw; font-size: 0.85rem; }
+  #sceneNav { left: 0.5rem; bottom: 3.5rem; }
+  #bottomControls { right: 0.5rem; bottom: 3.5rem; }
+  #sceneNav button, #bottomControls button {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+  }
+  .btn-label { display: none; }
+  .btn-icon { font-size: 1.2rem; }
   #zoomControls { right: 0.5rem; }
+  #hint { bottom: 0.6rem; font-size: 0.72rem; }
   .hotspot { font-size: 0.75rem; }
   .hotspot .hotspot-label { display: none; }
+}
+
+@media (max-width: 420px) {
+  #topbar { padding: 0.45rem; }
+  #brand { font-size: 0.95rem; }
+  #sceneSelect { max-width: calc(100vw - 11rem); font-size: 0.8rem; padding: 0.5em 0.7em; }
+  #sceneNav, #bottomControls { bottom: 3.3rem; gap: 0.35rem; }
+  #sceneNav button, #bottomControls button, #zoomControls button {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  #zoomControls { gap: 0.35rem; }
 }
